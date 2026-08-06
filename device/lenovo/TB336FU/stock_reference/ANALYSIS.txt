@@ -1,0 +1,31 @@
+Measured uploaded artifacts
+===========================
+
+vendor_boot_stock_271.img
+  size: 67108864
+  sha256: a1d54fc981062947539409f6753a15f7898f24f0cb56e09882e2ebde6f7d5edb
+  header: v4
+  page: 4096
+  vendor ramdisk: 27426562 bytes
+  DTB: 192119 bytes
+  entries: 1 unnamed PLATFORM
+
+vendor_boot_twrp_v1.0.img
+  size: 67108864
+  sha256: 0b05f5e7caac4e6d67a88878fa310e7545aed54fe67a002644232c482109aff3
+  header: v4
+  page: 4096
+  vendor ramdisk: 55518250 bytes
+  DTB: 192119 bytes
+  entries: 1 unnamed PLATFORM
+
+Decompression analysis
+----------------------
+Stock LZ4 legacy payload -> 67,875,840-byte newc CPIO.
+Working TWRP LZ4 legacy payload -> 131,277,312 bytes.
+The first 67,875,840 bytes are byte-for-byte identical to the stock CPIO.
+The remaining 63,401,472 bytes are the working TWRP recovery CPIO.
+
+Therefore the proven layout is not separate table fragments and not a raw
+concatenation of compressed streams. It is one compressed stream over two
+concatenated uncompressed CPIO archives.

@@ -1,0 +1,7 @@
+# Start the services needed for metadata-encrypted userdata.
+on property:twrp.crypto.services=1
+    mkdir /data/misc 0771 system system
+    mkdir /data/misc/keystore 0700 keystore keystore
+    start vendor.keymint-beanpod
+    start vendor.gatekeeper-1-0
+    start keystore2

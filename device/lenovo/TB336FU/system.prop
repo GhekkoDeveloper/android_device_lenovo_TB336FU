@@ -1,0 +1,5 @@
+ro.hardware=mt8755
+ro.sf.lcd_density=320
+ro.recovery.hardware=mt8755
+ro.vendor.dynamicdata=disable
+persist.sys.usb.config=adb

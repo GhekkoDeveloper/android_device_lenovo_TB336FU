@@ -1,0 +1,5 @@
+*.img binary
+*.cpio binary
+*.lz4 binary
+device/lenovo/TB336FU/prebuilt/kernel binary
+device/lenovo/TB336FU/prebuilt/dtb binary
