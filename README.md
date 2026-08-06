@@ -64,6 +64,8 @@ device/lenovo/TB336FU/
 
 Top-level files:
 
+- `AGENTS.md`: repository-specific contributor/agent instructions.
+- `CHANGELOG.md`: chronological record of recovery/device-tree changes.
 - `DEVICE_TREE_MANIFEST.txt`: file list and sizes for the release package.
 - `SHA256SUMS.txt`: checksums for the release package.
 - `.gitattributes`: marks firmware artifacts as binary.
