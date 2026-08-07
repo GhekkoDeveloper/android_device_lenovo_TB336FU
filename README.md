@@ -36,7 +36,20 @@ Known working in tested BinDroid recovery images:
 Known issues:
 
 - The UI can be unresponsive for roughly the first 5-7 seconds after boot.
-- ADB in recovery is unreliable or not enumerating in the current tests.
+- ADB in recovery is still under active bring-up. A passive physical-tablet
+  snapshot proved that TWRP's MTP startup changes `sys.usb.config` through
+  `none` to unsupported `mtp,adb`, tearing down the otherwise working ADB
+  ConfigFS gadget. The single-variable `a2-adb-no-mtp` test confirmed the USB
+  root cause: with MTP excluded, ADB stayed online as root across two recovery
+  boots, `f1` remained linked to `ffs.adb`, and UDC remained bound. That image
+  is nevertheless unusable because its newly compiled recovery executable
+  exited with status 1 and the UI never replaced the Lenovo splash. The a1
+  baseline was restored. A coherent executable plus matching recovery-library
+  build is required before the ADB-only configuration can be called working.
+- A passive, manually invoked `tb336fu-usb-snapshot.sh` diagnostic is available
+  for post-UI ConfigFS/FunctionFS/UDC inspection. It has no init service or
+  automatic execution path and does not modify USB state. Invoke it as
+  `sh /system/bin/tb336fu-usb-snapshot.sh` after the UI is stable.
 - `/data` is not decrypted or mounted correctly yet.
 - Backup screen currently shows `Data (0MB)` and `Super ... (0MB)`.
 - TWRP may select `Persist Settings (43 MB)` as the active storage target.
@@ -208,6 +221,11 @@ images were tested on hardware:
 | `vendor_boot_BinDroid_short_a1.img` | Working UI, short safe in-place branding |
 | `vendor_boot_BinDroid_a1_persist_settings.img` | Settings persisted via `/persist` |
 | `vendor_boot_BinDroid_a1_persist_clean.img` | Removed duplicate `/mnt/vendor/persist`; settings still persisted |
+| `vendor_boot_BinDroid_a1_mt6835_adb_probe.img` | Failed test; stayed at TWRP splash/no ADB, then fallback returned to bootloader |
+| `vendor_boot_BinDroid_a1_bindroid_adbd_probe.img` | Failed test; local `bindroid_adbd` service still stayed at splash/no ADB, then fallback returned to bootloader |
+| `vendor_boot_BinDroid_a1_stock_adbd_root_probe.img` | Failed test; stock `adbd` with `service.adb.root=1` still had no ADB, then fallback returned to bootloader |
+| `vendor_boot_BinDroid_a1_state_probe.img` | Failed test; no USB rc change, but still no ADB and no automatic fallback within timeout |
+| `vendor_boot_BinDroid_a2-adb-no-mtp.img` | USB success but recovery regression; root ADB survived two recovery boots, but the UI did not load and `system/bin/recovery` repeatedly exited with status 1 |
 
 The latest tested cleanup image used this visible version string:
 
@@ -220,8 +238,10 @@ The latest tested cleanup image used this visible version string:
 1. Cleanly rebrand scripts and build output from WhiteWidow to BinDroid.
 2. Bring the latest tested `/persist` settings-storage fstab changes into the
    checked-in source tree.
-3. Fix recovery ADB enumeration and collect `/tmp/recovery.log`, `dmesg`, and
-   `logcat` during startup.
+3. Build a coherent recovery executable and matching library set, first with
+   baseline MTP behavior to prove the UI and then with only MTP excluded. The
+   ADB-only ConfigFS behavior is proven, but the first no-MTP package mixed a
+   newly compiled executable with baseline libraries and regressed the UI.
 4. Investigate the 5-7 second UI input delay after boot.
 5. Implement or repair Android 16 FBE metadata decryption for `/data`.
 6. Fix backup storage selection so `/persist` is not used as the main backup

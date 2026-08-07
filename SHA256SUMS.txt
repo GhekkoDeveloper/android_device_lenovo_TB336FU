@@ -1,6 +1,6 @@
 7523bf638282c8fae759baca57fe7958c2b82addf4edd5a46f948b53b8e4a567  device/lenovo/TB336FU/Android.mk
 49839a143c055851f646821776d3008f72c660d7c3413f1e35cc588d8a7a374d  device/lenovo/TB336FU/AndroidProducts.mk
-a91aed53e137712945bfae7884a90d050c1409c491f4e10de0c1c7551e91d7f4  device/lenovo/TB336FU/BoardConfig.mk
+5f2bb5bd0288db9c0a0fb6f490f56946e6a0e7af9cfa9c14a0f92cc014af7378  device/lenovo/TB336FU/BoardConfig.mk
 3cc2212fcd9fd526e45f1677094410ae966f20bc4192d2ac7082a6a5643ea319  device/lenovo/TB336FU/CHANGELOG.md
 5603d5d4c487e36df0f98b1d45cc15dcc2d2d46688656bb871e41405a5e5e33c  device/lenovo/TB336FU/README.md
 cf750990a93dbac8186adc1c0f78904950a382be5027b3e0d807a7b840fbf4a4  device/lenovo/TB336FU/configs/README.md
@@ -25,6 +25,7 @@ e0444a7b6470b51ab32ba52803ed8d9dba328c6d778a85cb89ba4cb1f24ed476  device/lenovo/
 1e9fe08beeb555147fbb39483f5fb4126046427bfa5432aa049cc4efa30b2f05  device/lenovo/TB336FU/recovery/root/lib/modules/modules.load
 f7a08319941624be65fcd12e7682b244dcdc7df079a7bf448415768e2641949e  device/lenovo/TB336FU/recovery/root/lib/modules/modules.load.recovery
 68b8d79bf7bdf36216f722f07ebc265fed0741025b376e3899b568dd31ecf641  device/lenovo/TB336FU/recovery/root/lib/modules/modules.softdep
+99e23f8569d7ed16232c73a3fc5e097269e30f3914374d7406e0d2895d625a7e  device/lenovo/TB336FU/recovery/root/system/bin/tb336fu-usb-snapshot.sh
 4d97c74ac3ee372c3d5631d96de7e6168aa3d533b515fccf53ecd581bb36eb03  device/lenovo/TB336FU/recovery/root/system/etc/init/android.hardware.gatekeeper@1.0-service.rc
 f0f21705098cb46b1db2cd6323fb5008e850d13f96b9fff4839f6b2f5b4cf689  device/lenovo/TB336FU/recovery/root/system/etc/init/android.hardware.security.keymint-service.beanpod.rc
 31d3ac8fef76521d80a8bfb00e2edd1158872d12e75a756c173c0f17935f6736  device/lenovo/TB336FU/recovery/root/system/etc/init/keystore2.rc

@@ -1,6 +1,6 @@
 Android.mk	29
 AndroidProducts.mk	104
-BoardConfig.mk	3731
+BoardConfig.mk	3735
 CHANGELOG.md	725
 README.md	3354
 configs/README.md	110
@@ -25,6 +25,7 @@ recovery/root/lib/modules/modules.dep	25966
 recovery/root/lib/modules/modules.load	3020
 recovery/root/lib/modules/modules.load.recovery	3325
 recovery/root/lib/modules/modules.softdep	89
+recovery/root/system/bin/tb336fu-usb-snapshot.sh	3517
 recovery/root/system/etc/init/android.hardware.gatekeeper@1.0-service.rc	212
 recovery/root/system/etc/init/android.hardware.security.keymint-service.beanpod.rc	149
 recovery/root/system/etc/init/keystore2.rc	551
