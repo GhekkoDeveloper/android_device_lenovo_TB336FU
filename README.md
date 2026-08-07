@@ -49,8 +49,9 @@ Known issues:
   splash and a snowy display. A subsequent clean, complete ADB-only a2 source
   build also passed image invariants and ELF closure, but failed identically
   before UI or ADB startup. The a1 baseline was restored after both tests.
-  Those generated runtime failures remain relevant to future clean source builds, but the
-  successful hybrid avoids them by retaining the complete working a1 CPIO and
+  Those generated runtime failures remain relevant to future clean source
+  builds, but the successful hybrid avoids them by retaining the complete
+  working a1 CPIO and
   changing only the one pooled `mtp,adb` literal in
   `system/bin/recovery` to zero-padded `adb`. It passed responsive UI/touch,
   root shell, push/pull, ConfigFS/UDC, and two-boot recovery tests. MTP remains
