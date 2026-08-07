@@ -6,6 +6,20 @@ whenever this file changes.
 
 ## 2026-08-07
 
+- Clean-built and hardware-tested the full-source ADB-only
+  `vendor_boot_BinDroid_a2.img` candidate from public commit `a2bc0b2` plus
+  isolated packaging corrections and `BinDroid-TB336FU-a2` branding.
+- Static validation passed before flashing: the normalized 67,108,864-byte
+  image used one unnamed PLATFORM entry, retained the proven DTB and
+  bootconfig, packaged 3,625 recovery paths and 229 ELF files, and had zero
+  unresolved `DT_NEEDED` dependencies. SHA256:
+  `7c385e36bdf22e1603da52d334120438a3c7b1dbfc389cbebafcd243854ab7b6`.
+- Classified the full-source a2 candidate as **FAILED - PRE-UI BOOT CYCLE**.
+  Hardware alternated between the Lenovo splash and a snowy display; neither
+  recovery UI nor ADB initialized.
+- Restored the proven `vendor_boot_BinDroid_a2-a1-adb-hybrid.img` to
+  `vendor_boot_a`. Root ADB returned in seven seconds, ConfigFS/FunctionFS/UDC
+  state and push/pull hashes passed, and the a1 UI was confirmed back.
 - Built and hardware-tested `vendor_boot_BinDroid_a2-a1-adb-hybrid.img`
   directly from the verified `a1-persist-clean` recovery CPIO. It changes only
   the single pooled `mtp,adb` literal in the known-working recovery executable

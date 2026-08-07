@@ -46,9 +46,10 @@ Known issues:
   exited with status 1 and the UI never replaced the Lenovo splash. A later
   clean, complete normal-MTP source build packaged a matching recovery runtime
   and passed ELF dependency closure, but still boot-cycled between the Lenovo
-  splash and a snowy display. The planned coherent ADB-only comparison build
-  was therefore not produced. The a1 baseline was restored. Those generated
-  runtime failures remain relevant to future clean source builds, but the
+  splash and a snowy display. A subsequent clean, complete ADB-only a2 source
+  build also passed image invariants and ELF closure, but failed identically
+  before UI or ADB startup. The a1 baseline was restored after both tests.
+  Those generated runtime failures remain relevant to future clean source builds, but the
   successful hybrid avoids them by retaining the complete working a1 CPIO and
   changing only the one pooled `mtp,adb` literal in
   `system/bin/recovery` to zero-padded `adb`. It passed responsive UI/touch,
@@ -252,6 +253,7 @@ images were tested on hardware:
 | `vendor_boot_BinDroid_a1_state_probe.img` | Failed test; no USB rc change, but still no ADB and no automatic fallback within timeout |
 | `vendor_boot_BinDroid_a2-adb-no-mtp.img` | USB success but recovery regression; root ADB survived two recovery boots, but the UI did not load and `system/bin/recovery` repeatedly exited with status 1 |
 | `vendor_boot_BinDroid_a3-coherent-mtp.img` | Failed control test; complete matching runtime passed static ELF closure but boot-cycled between Lenovo splash and snowy display; a1 restored |
+| `vendor_boot_BinDroid_a2.img` | Failed full-source ADB-only test; clean build and static closure passed, but hardware boot-cycled between Lenovo splash and snowy display; proven a1 ADB hybrid restored |
 | `vendor_boot_BinDroid_a2-a1-adb-hybrid.img` | Success; responsive a1 UI plus root recovery ADB, push/pull, bound ConfigFS/UDC, and repeat recovery boot passed |
 
 The latest tested cleanup image used this visible version string:
