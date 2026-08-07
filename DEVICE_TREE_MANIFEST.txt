@@ -48,9 +48,11 @@ stock_reference/recovery_ramdisk_twrp_v1.0.cpio	63401472
 stock_reference/vendor.map	108577
 stock_reference/vendor_dlkm.map	9117
 system.prop	126
+tools/build_a1_adb_hybrid.sh	888
 tools/build_known_good_reference.sh	610
 tools/build_whitewidow.sh	580
 tools/normalize_vendor_boot.py	7359
-tools/verify_tree.sh	958
+tools/patch_a1_adb_hybrid.py	3859
+tools/verify_tree.sh	1018
 twrp_TB336FU.mk	466
 vendorsetup.sh	33

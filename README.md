@@ -36,16 +36,24 @@ Known working in tested BinDroid recovery images:
 Known issues:
 
 - The UI can be unresponsive for roughly the first 5-7 seconds after boot.
-- ADB in recovery is still under active bring-up. A passive physical-tablet
+- Root ADB in recovery now works in the tested a1 hybrid. A passive tablet
   snapshot proved that TWRP's MTP startup changes `sys.usb.config` through
   `none` to unsupported `mtp,adb`, tearing down the otherwise working ADB
   ConfigFS gadget. The single-variable `a2-adb-no-mtp` test confirmed the USB
   root cause: with MTP excluded, ADB stayed online as root across two recovery
   boots, `f1` remained linked to `ffs.adb`, and UDC remained bound. That image
   is nevertheless unusable because its newly compiled recovery executable
-  exited with status 1 and the UI never replaced the Lenovo splash. The a1
-  baseline was restored. A coherent executable plus matching recovery-library
-  build is required before the ADB-only configuration can be called working.
+  exited with status 1 and the UI never replaced the Lenovo splash. A later
+  clean, complete normal-MTP source build packaged a matching recovery runtime
+  and passed ELF dependency closure, but still boot-cycled between the Lenovo
+  splash and a snowy display. The planned coherent ADB-only comparison build
+  was therefore not produced. The a1 baseline was restored. Those generated
+  runtime failures remain relevant to future clean source builds, but the
+  successful hybrid avoids them by retaining the complete working a1 CPIO and
+  changing only the one pooled `mtp,adb` literal in
+  `system/bin/recovery` to zero-padded `adb`. It passed responsive UI/touch,
+  root shell, push/pull, ConfigFS/UDC, and two-boot recovery tests. MTP remains
+  unavailable by design.
 - A passive, manually invoked `tb336fu-usb-snapshot.sh` diagnostic is available
   for post-UI ConfigFS/FunctionFS/UDC inspection. It has no init service or
   automatic execution path and does not modify USB state. Invoke it as
@@ -179,6 +187,23 @@ device/lenovo/TB336FU/tools/build_known_good_reference.sh
 This is useful for validating the vendor_boot packaging path independently from
 new source builds.
 
+## Build The Tested A1 ADB Hybrid
+
+The hardware-tested ADB recovery deliberately preserves the complete known-good
+BinDroid `a1-persist-clean` userspace. The helper fails closed unless its input
+CPIO has the exact tested SHA-256, then changes only the pooled `mtp,adb`
+literal and performs the proven normalized vendor_boot repack:
+
+```bash
+python3 -m pip install --user lz4
+device/lenovo/TB336FU/tools/build_a1_adb_hybrid.sh \
+  /path/to/recovery_ramdisk_BinDroid_a1_persist_clean.cpio \
+  out/target/product/TB336FU/vendor_boot_BinDroid_a2-a1-adb-hybrid.img
+```
+
+Expected image SHA-256:
+`bfbcc046cf6edfb0d2eef4f0e722715d178c74df2e9bb2ab2717b9ee2689d929`.
+
 ## Flashing
 
 The tested device uses slot `a`.
@@ -226,6 +251,8 @@ images were tested on hardware:
 | `vendor_boot_BinDroid_a1_stock_adbd_root_probe.img` | Failed test; stock `adbd` with `service.adb.root=1` still had no ADB, then fallback returned to bootloader |
 | `vendor_boot_BinDroid_a1_state_probe.img` | Failed test; no USB rc change, but still no ADB and no automatic fallback within timeout |
 | `vendor_boot_BinDroid_a2-adb-no-mtp.img` | USB success but recovery regression; root ADB survived two recovery boots, but the UI did not load and `system/bin/recovery` repeatedly exited with status 1 |
+| `vendor_boot_BinDroid_a3-coherent-mtp.img` | Failed control test; complete matching runtime passed static ELF closure but boot-cycled between Lenovo splash and snowy display; a1 restored |
+| `vendor_boot_BinDroid_a2-a1-adb-hybrid.img` | Success; responsive a1 UI plus root recovery ADB, push/pull, bound ConfigFS/UDC, and repeat recovery boot passed |
 
 The latest tested cleanup image used this visible version string:
 
@@ -238,10 +265,10 @@ The latest tested cleanup image used this visible version string:
 1. Cleanly rebrand scripts and build output from WhiteWidow to BinDroid.
 2. Bring the latest tested `/persist` settings-storage fstab changes into the
    checked-in source tree.
-3. Build a coherent recovery executable and matching library set, first with
-   baseline MTP behavior to prove the UI and then with only MTP excluded. The
-   ADB-only ConfigFS behavior is proven, but the first no-MTP package mixed a
-   newly compiled executable with baseline libraries and regressed the UI.
+3. Capture or persist logs from the complete source-built recovery before its
+   UI starts, then compare the full a1 and generated init, SELinux, graphics,
+   HAL, property, and dynamically loaded runtime. ELF dependency closure alone
+   did not restore the UI.
 4. Investigate the 5-7 second UI input delay after boot.
 5. Implement or repair Android 16 FBE metadata decryption for `/data`.
 6. Fix backup storage selection so `/persist` is not used as the main backup

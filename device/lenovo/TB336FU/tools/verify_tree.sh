@@ -6,7 +6,8 @@ required=(
   BoardConfig.mk device.mk AndroidProducts.mk twrp_TB336FU.mk recovery.fstab
   prebuilt/kernel prebuilt/dtb prebuilt/dtbo.img prebuilt/vendor_ramdisk_stock_271.lz4
   recovery/root/fstab.mt6835 recovery/root/init.recovery.mt6835.rc
-  tools/normalize_vendor_boot.py
+  tools/normalize_vendor_boot.py tools/patch_a1_adb_hybrid.py
+  tools/build_a1_adb_hybrid.sh
 )
 for f in "${required[@]}"; do [[ -f "$TREE/$f" ]] || { echo "MISSING: $f"; exit 1; }; done
 [[ $(stat -c%s "$TREE/prebuilt/dtb") -eq 192119 ]]

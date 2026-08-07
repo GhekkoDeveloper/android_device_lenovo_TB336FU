@@ -6,6 +6,38 @@ whenever this file changes.
 
 ## 2026-08-07
 
+- Built and hardware-tested `vendor_boot_BinDroid_a2-a1-adb-hybrid.img`
+  directly from the verified `a1-persist-clean` recovery CPIO. It changes only
+  the single pooled `mtp,adb` literal in the known-working recovery executable
+  to zero-padded `adb`, preserving its size, Build ID, dynamic section, and the
+  complete a1 runtime.
+- Round-trip validation passed: exactly seven contiguous CPIO bytes changed,
+  the decompressed payload remains exact stock `.271` plus patched a1 CPIO,
+  and DTB, bootconfig, init, properties, libraries, fstab, and SELinux content
+  are unchanged.
+- Hardware testing succeeded on `vendor_boot_a`: the normal a1 UI and touch
+  remained responsive, root recovery ADB and `/tmp` push/pull worked, ConfigFS
+  retained `f1 -> ffs.adb`, and UDC stayed bound to `11201000.usb0`. Root ADB
+  returned in 20 seconds after reboot-to-recovery and the UI remained usable.
+- Added fail-closed `patch_a1_adb_hybrid.py` and `build_a1_adb_hybrid.sh` tools
+  to reproduce the tested patch and normalized `.271` vendor_boot image from
+  the exact verified `a1-persist-clean` recovery CPIO.
+- Ran the controlled coherent-runtime experiment with a clean normal-MTP
+  Image A. The normalized 64 MiB vendor_boot retained the baseline DTB and
+  bootconfig, used one unnamed PLATFORM entry, and contained the exact stock
+  CPIO plus the complete generated recovery CPIO.
+- Closed one generated-runtime packaging defect by including the matching
+  `libsysutils.so`; final static inspection covered 724 paths and 229 ELF files
+  with zero unresolved `DT_NEEDED` dependencies. These experiment changes are
+  preserved outside the public source checkout and are not committed here.
+- Classified coherent Image A as **FAILED - PRE-UI BOOT CYCLE** after hardware
+  testing alternated between the Lenovo splash and a snowy display with no
+  recovery ADB. The planned coherent ADB-only Image B was not built or flashed
+  because Image A did not pass the mandatory UI gate.
+- Restored the hash-verified `a1-persist-clean` image to `vendor_boot_a` and
+  physically confirmed responsive TWRP. The mixed executable/library theory is
+  not proven; further work must inspect init, SELinux, graphics/HAL, properties,
+  and dynamically loaded dependencies before another coherent-build flash.
 - Added `TW_EXCLUDE_MTP := true` as the current TB336FU ADB-only development
   direction and removed the contradictory explicit `TW_HAS_MTP` setting.
 - Removed the Lenovo `17EF:201C` recovery USB-ID overrides from the default
