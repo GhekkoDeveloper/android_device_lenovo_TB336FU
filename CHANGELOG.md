@@ -24,6 +24,9 @@ whenever this file changes.
 - Classified RC2 as **FAILED - PRE-UI BOOT CYCLE**. Moving to a coherent API 36
   source generation fixed one confirmed defect but did not fix the source-built
   runtime. The proven a1 hybrid remains the current working recovery.
+- Restored the hash-verified a1 ADB hybrid to `vendor_boot_a`. Root recovery
+  ADB, the a1 version, ADB-only ConfigFS/UDC binding, and a hash-matched
+  push/pull test all passed.
 
 ## 2026-08-07
 

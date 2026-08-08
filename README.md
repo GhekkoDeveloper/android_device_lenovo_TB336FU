@@ -42,7 +42,8 @@ Known issues:
   DTB, and bootconfig. Hardware testing still failed before UI/ADB startup,
   looping between a snowy display and the Lenovo splash. This proves the API
   mismatch was not the only source-runtime defect. The tested a1 ADB hybrid
-  remains the working recovery.
+  was restored and reverified as the working recovery with root ADB, bound
+  ConfigFS/UDC state, and a matching push/pull transfer hash.
 
 - The UI can be unresponsive for roughly the first 5-7 seconds after boot.
 - Root ADB in recovery now works in the tested a1 hybrid. A passive tablet
