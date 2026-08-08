@@ -35,6 +35,15 @@ Known working in tested BinDroid recovery images:
 
 Known issues:
 
+- A new full-source a2 RC2 candidate was built from the matching Android 16 /
+  TWRP 16.0 source generation after the earlier failed a2 was proven to contain
+  API 32 runtime binaries. RC2 is consistently API 36, has zero missing
+  dependencies across 454 ELF files, and retains the proven vendor_boot layout,
+  DTB, and bootconfig. Hardware testing still failed before UI/ADB startup,
+  looping between a snowy display and the Lenovo splash. This proves the API
+  mismatch was not the only source-runtime defect. The tested a1 ADB hybrid
+  remains the working recovery.
+
 - The UI can be unresponsive for roughly the first 5-7 seconds after boot.
 - Root ADB in recovery now works in the tested a1 hybrid. A passive tablet
   snapshot proved that TWRP's MTP startup changes `sys.usb.config` through
@@ -256,6 +265,7 @@ images were tested on hardware:
 | `vendor_boot_BinDroid_a3-coherent-mtp.img` | Failed control test; complete matching runtime passed static ELF closure but boot-cycled between Lenovo splash and snowy display; a1 restored |
 | `vendor_boot_BinDroid_a2.img` | Failed full-source ADB-only test; clean build and static closure passed, but hardware boot-cycled between Lenovo splash and snowy display; proven a1 ADB hybrid restored |
 | `vendor_boot_BinDroid_a2-a1-adb-hybrid.img` | Success; responsive a1 UI plus root recovery ADB, push/pull, bound ConfigFS/UDC, and repeat recovery boot passed |
+| `vendor_boot_BinDroid_a2-api36-rc2.img` | API 36 and static validation pass, but hardware still boot-cycles before UI/ADB; a1 rollback required |
 
 The latest tested cleanup image used this visible version string:
 
@@ -268,10 +278,9 @@ The latest tested cleanup image used this visible version string:
 1. Cleanly rebrand scripts and build output from WhiteWidow to BinDroid.
 2. Bring the latest tested `/persist` settings-storage fstab changes into the
    checked-in source tree.
-3. Capture or persist logs from the complete source-built recovery before its
-   UI starts, then compare the full a1 and generated init, SELinux, graphics,
-   HAL, property, and dynamically loaded runtime. ELF dependency closure alone
-   did not restore the UI.
+3. Compare the API 36 RC2 pre-UI path against a1 beyond ELF/API generation:
+   init first-stage behavior, SELinux policy/denials, graphics HAL loading,
+   kernel command line, mounts, properties, and early persistent logging.
 4. Investigate the 5-7 second UI input delay after boot.
 5. Implement or repair Android 16 FBE metadata decryption for `/data`.
 6. Fix backup storage selection so `/persist` is not used as the main backup

@@ -4,6 +4,27 @@ All meaningful recovery/device-tree changes in this repository should be
 recorded here. Keep the root `README.md` in sync with current recovery status
 whenever this file changes.
 
+## 2026-08-08
+
+- Identified the previous full-source a2 runtime-generation mismatch: its key
+  binaries targeted Android API 32, while the proven a1 recovery runtime
+  targets API 36.
+- Completed a clean replacement build from the Android 16/TWRP 16.0 source
+  generation (`BP2A.250605.031.A2`) with visible version
+  `3.7.1_16-BinDroid-TB336FU-a2`.
+- Normalized the RC2 vendor_boot to the proven 67,108,864-byte layout with one
+  unnamed PLATFORM fragment. SHA256:
+  `3affe2067fda64f9f0fab561cb6cad84dad87ef1308693cfca361c3af150149e`.
+- Static validation passed: key runtime components are API 36, all 454 ELF
+  files have complete dependency closure, and DTB, bootconfig, page size, and
+  ramdisk-table metadata match the proven a1 baseline.
+- Hardware-tested RC2 on `vendor_boot_a`. Fastboot transfer and write passed,
+  but recovery again looped between a snowy display and the Lenovo splash
+  before UI or ADB initialized.
+- Classified RC2 as **FAILED - PRE-UI BOOT CYCLE**. Moving to a coherent API 36
+  source generation fixed one confirmed defect but did not fix the source-built
+  runtime. The proven a1 hybrid remains the current working recovery.
+
 ## 2026-08-07
 
 - Clean-built and hardware-tested the full-source ADB-only
