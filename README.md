@@ -6,6 +6,11 @@ This repository is intended as a shared starting point for TWRP and recovery
 development on the TB336FU. It is not a finished, fully functional recovery
 tree yet.
 
+The dedicated `reference/a1-adb-working` branch is the self-contained,
+reproducible baseline for the hardware-tested a1 recovery with root ADB. See
+[`REFERENCE-A1.md`](REFERENCE-A1.md). It reconstructs the exact tested image
+from tracked inputs and does not require a separately supplied private CPIO.
+
 ## Device
 
 | Item | Value |
@@ -199,7 +204,29 @@ device/lenovo/TB336FU/tools/build_known_good_reference.sh
 This is useful for validating the vendor_boot packaging path independently from
 new source builds.
 
-## Build The Tested A1 ADB Hybrid
+## Reproduce The Tested A1 ADB Reference
+
+On the `reference/a1-adb-working` branch, reproduce the complete tested image
+from repository-tracked inputs alone:
+
+```bash
+python3 -m pip install -r device/lenovo/TB336FU/tools/requirements-reference.txt
+device/lenovo/TB336FU/tools/build_reproducible_a1.sh out/a1-reference
+```
+
+Expected final image:
+
+```text
+out/a1-reference/vendor_boot_BinDroid_a1-adb-reference.img
+SHA256: bfbcc046cf6edfb0d2eef4f0e722715d178c74df2e9bb2ab2717b9ee2689d929
+```
+
+This is byte-identical to the hardware-tested a1 ADB hybrid. The implementation
+is a deterministic reconstruction from the tracked original TWRP reference,
+not a claim that all recovery binaries compile cleanly from current upstream
+TWRP source. Full details and intermediate hashes are in `REFERENCE-A1.md`.
+
+## Build From An Existing A1 Baseline
 
 The hardware-tested ADB recovery deliberately preserves the complete known-good
 BinDroid `a1-persist-clean` userspace. The helper fails closed unless its input

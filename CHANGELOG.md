@@ -6,6 +6,23 @@ whenever this file changes.
 
 ## 2026-08-08
 
+- Added the self-contained a1 reference pipeline for branch
+  `reference/a1-adb-working`. It reconstructs the exact a1-persist-clean CPIO
+  from the tracked original TWRP reference, applies the proven ADB-only patch,
+  and emits the normalized hardware-tested vendor_boot without an external
+  baseline CPIO.
+- Added `rebuild_a1_baseline.py`, which parses and serializes newc CPIO while
+  preserving order and metadata, applies exactly six reviewed path changes,
+  and fails unless the complete output hash is
+  `6fd2dd7a26438baf1d557a0de41a9855e4f5f0d17ea2cdff14dd589ce2977d2d`.
+- Added `build_reproducible_a1.sh`, which validates the baseline CPIO, ADB CPIO,
+  and final vendor_boot hashes. The final image is byte-identical to the
+  hardware-tested a1 ADB hybrid with SHA-256
+  `bfbcc046cf6edfb0d2eef4f0e722715d178c74df2e9bb2ab2717b9ee2689d929`.
+- Documented binary provenance and the distinction between deterministic
+  reference reconstruction and a complete upstream TWRP source compilation in
+  `REFERENCE-A1.md`.
+
 - Identified the previous full-source a2 runtime-generation mismatch: its key
   binaries targeted Android API 32, while the proven a1 recovery runtime
   targets API 36.

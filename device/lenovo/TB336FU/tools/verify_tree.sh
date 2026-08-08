@@ -7,7 +7,8 @@ required=(
   prebuilt/kernel prebuilt/dtb prebuilt/dtbo.img prebuilt/vendor_ramdisk_stock_271.lz4
   recovery/root/fstab.mt6835 recovery/root/init.recovery.mt6835.rc
   tools/normalize_vendor_boot.py tools/patch_a1_adb_hybrid.py
-  tools/build_a1_adb_hybrid.sh
+  tools/build_a1_adb_hybrid.sh tools/rebuild_a1_baseline.py
+  tools/build_reproducible_a1.sh tools/requirements-reference.txt
 )
 for f in "${required[@]}"; do [[ -f "$TREE/$f" ]] || { echo "MISSING: $f"; exit 1; }; done
 [[ $(stat -c%s "$TREE/prebuilt/dtb") -eq 192119 ]]
