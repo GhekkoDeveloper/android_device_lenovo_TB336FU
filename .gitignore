@@ -2,4 +2,7 @@
 .DS_Store
 __pycache__/
 *.py[cod]
-
+device/lenovo/TB336FU/stock_reference/images/boot.img
+device/lenovo/TB336FU/stock_reference/images/vendor_boot_stock_271.img
+device/lenovo/TB336FU/stock_reference/images/vendor_boot_twrp_v1.0.img
+device/lenovo/TB336FU/stock_reference/recovery_ramdisk_twrp_v1.0.cpio

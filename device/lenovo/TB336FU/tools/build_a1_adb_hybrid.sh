@@ -7,6 +7,9 @@ if [[ $# -ne 2 ]]; then
 fi
 
 TREE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+source "$TREE/tools/reference_artifacts.sh"
+REF="$(tb336fu_reference_dir "$TREE")"
+tb336fu_require_reference_file "$REF" "images/vendor_boot_stock_271.img"
 BASELINE_CPIO="$1"
 OUTPUT_IMAGE="$2"
 OUTPUT_DIR="$(dirname "$OUTPUT_IMAGE")"
@@ -23,6 +26,6 @@ python3 -c 'import lz4.block' 2>/dev/null || {
 python3 "$TREE/tools/patch_a1_adb_hybrid.py" \
   "$BASELINE_CPIO" "$PATCHED_CPIO" --report "$REPORT"
 python3 "$TREE/tools/normalize_vendor_boot.py" reference \
-  "$TREE/stock_reference/images/vendor_boot_stock_271.img" \
+  "$REF/images/vendor_boot_stock_271.img" \
   "$PATCHED_CPIO" "$OUTPUT_IMAGE"
 sha256sum "$OUTPUT_IMAGE" "$PATCHED_CPIO"

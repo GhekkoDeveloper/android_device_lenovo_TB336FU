@@ -6,10 +6,11 @@ This repository is intended as a shared starting point for TWRP and recovery
 development on the TB336FU. It is not a finished, fully functional recovery
 tree yet.
 
-The dedicated `reference/a1-adb-working` branch is the self-contained,
-reproducible baseline for the hardware-tested a1 recovery with root ADB. See
+The dedicated `reference/a1-adb-working` branch is the reproducible baseline
+for the hardware-tested a1 recovery with root ADB. See
 [`REFERENCE-A1.md`](REFERENCE-A1.md). It reconstructs the exact tested image
-from tracked inputs and does not require a separately supplied private CPIO.
+from reviewed tools plus the matching public reference artifact bundle; no
+private or locally generated baseline CPIO is required.
 
 ## Device
 
@@ -96,7 +97,7 @@ device/lenovo/TB336FU/
   system.prop
   recovery/root/               Recovery ramdisk overlay files
   prebuilt/                    Kernel, DTB, DTBO, stock vendor ramdisk
-  stock_reference/             Stock/reference analysis files and images
+  stock_reference/             Stock/reference analysis, hashes, and small images
   tools/                       Verification and vendor_boot repack tools
 ```
 
@@ -198,6 +199,7 @@ known-working TWRP recovery CPIO:
 ```bash
 cd ~/android
 export ANDROID_BUILD_TOP="$PWD"
+export TB336FU_REFERENCE_DIR=/path/to/TWRP-reference-binary-bundle/device/lenovo/TB336FU/stock_reference
 device/lenovo/TB336FU/tools/build_known_good_reference.sh
 ```
 
@@ -207,10 +209,11 @@ new source builds.
 ## Reproduce The Tested A1 ADB Reference
 
 On the `reference/a1-adb-working` branch, reproduce the complete tested image
-from repository-tracked inputs alone:
+from this repository plus the matching reference artifact bundle:
 
 ```bash
 python3 -m pip install -r device/lenovo/TB336FU/tools/requirements-reference.txt
+export TB336FU_REFERENCE_DIR=/path/to/TWRP-reference-binary-bundle/device/lenovo/TB336FU/stock_reference
 device/lenovo/TB336FU/tools/build_reproducible_a1.sh out/a1-reference
 ```
 
@@ -222,7 +225,7 @@ SHA256: bfbcc046cf6edfb0d2eef4f0e722715d178c74df2e9bb2ab2717b9ee2689d929
 ```
 
 This is byte-identical to the hardware-tested a1 ADB hybrid. The implementation
-is a deterministic reconstruction from the tracked original TWRP reference,
+is a deterministic reconstruction from the original TWRP reference CPIO,
 not a claim that all recovery binaries compile cleanly from current upstream
 TWRP source. Full details and intermediate hashes are in `REFERENCE-A1.md`.
 
@@ -315,17 +318,25 @@ The latest tested cleanup image used this visible version string:
    destination.
 7. Validate USB OTG, microSD if available, MTP, fastbootd, backup, restore,
    reboot targets, brightness, and slot behavior.
-8. Decide whether large stock/reference images should remain in Git, move to
-   Git LFS, or be attached to GitHub Releases with hashes in the repo.
+8. Keep large stock/reference artifacts outside Git and publish them as a
+   hash-verified reference bundle when needed for reproduction.
 
 ## Large Files
 
-This repository currently includes several stock/reference binary artifacts for
-reproducibility. GitHub warns about files larger than 50 MB, including
-`boot.img`, `vendor_boot_stock_271.img`, `vendor_boot_twrp_v1.0.img`, and
-`recovery_ramdisk_twrp_v1.0.cpio`.
+Large stock/reference artifacts are intentionally not tracked in this branch.
+They are kept as a release artifact bundle and are selected with
+`TB336FU_REFERENCE_DIR` when a script needs them. The current external bundle
+layout is:
 
-Future maintainers may want to move these to Git LFS or GitHub Releases.
+```text
+device/lenovo/TB336FU/stock_reference/images/boot.img
+device/lenovo/TB336FU/stock_reference/images/vendor_boot_stock_271.img
+device/lenovo/TB336FU/stock_reference/images/vendor_boot_twrp_v1.0.img
+device/lenovo/TB336FU/stock_reference/recovery_ramdisk_twrp_v1.0.cpio
+```
+
+The small `stock_reference/images/SHA256SUMS` file remains tracked so the
+external bundle can be verified after download or copy.
 
 ## Contributing
 

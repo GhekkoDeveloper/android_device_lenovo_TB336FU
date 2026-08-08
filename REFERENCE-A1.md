@@ -7,12 +7,13 @@ the Lenovo TB336FU on Lenovo firmware `17.5.10.271`.
 
 The reference is a deterministic recovery reconstruction and vendor_boot
 repack. It is not represented as a fresh compilation of every TWRP userspace
-binary. The tracked original TWRP v1.0 recovery CPIO is the binary provenance
-anchor; all BinDroid a1 and ADB changes are applied by reviewed, fail-closed
-source tools in this repository.
+binary. The original TWRP v1.0 recovery CPIO is the binary provenance anchor;
+all BinDroid a1 and ADB changes are applied by reviewed, fail-closed source
+tools in this repository.
 
-No private CPIO, local output directory, or separately downloaded recovery
-image is required.
+No private CPIO, local output directory, or generated a1 baseline CPIO is
+required. Lightweight checkouts do require the matching public reference
+artifact bundle, selected with `TB336FU_REFERENCE_DIR`.
 
 ## Reproduce
 
@@ -21,21 +22,23 @@ Requirements:
 - Linux with Python 3
 - Pinned Python dependency:
   `python3 -m pip install -r device/lenovo/TB336FU/tools/requirements-reference.txt`
+- Matching reference artifact bundle containing `stock_reference` files
 - Approximately 250 MiB free output space
 
 From the repository root:
 
 ```bash
+export TB336FU_REFERENCE_DIR=/path/to/TWRP-reference-binary-bundle/device/lenovo/TB336FU/stock_reference
 device/lenovo/TB336FU/tools/build_reproducible_a1.sh out/a1-reference
 ```
 
 The command performs four fail-closed stages:
 
-1. Verifies the tracked original recovery CPIO hash.
+1. Verifies the original recovery CPIO hash.
 2. Reconstructs the exact tested `a1-persist-clean` CPIO using six controlled
    path transformations while preserving entry order and metadata.
 3. Applies the seven-byte ADB-only patch to the verified recovery executable.
-4. Combines the result with the tracked stock `.271` platform ramdisk and
+4. Combines the result with the stock `.271` platform ramdisk and
    normalizes vendor_boot to one unnamed PLATFORM entry.
 
 ## Expected Outputs

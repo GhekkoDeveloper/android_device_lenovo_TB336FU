@@ -6,11 +6,19 @@ whenever this file changes.
 
 ## 2026-08-08
 
-- Added the self-contained a1 reference pipeline for branch
-  `reference/a1-adb-working`. It reconstructs the exact a1-persist-clean CPIO
-  from the tracked original TWRP reference, applies the proven ADB-only patch,
-  and emits the normalized hardware-tested vendor_boot without an external
-  baseline CPIO.
+- Moved the >50 MB stock/reference binaries out of the Git-tracked tree and
+  into an external reference artifact bundle selected by
+  `TB336FU_REFERENCE_DIR`. The lightweight branch keeps small provenance files
+  and hashes tracked while avoiding future GitHub large-file warnings for
+  `boot.img`, stock/reference `vendor_boot` images, and the original TWRP CPIO.
+- Updated reference rebuild scripts to fail closed when the external bundle is
+  missing or incomplete, and updated verification so plain source-tree checks
+  still pass without the bundle.
+
+- Added the a1 reference pipeline for branch `reference/a1-adb-working`. It
+  reconstructs the exact a1-persist-clean CPIO from the original TWRP
+  reference bundle, applies the proven ADB-only patch, and emits the normalized
+  hardware-tested vendor_boot without an external baseline CPIO.
 - Added `rebuild_a1_baseline.py`, which parses and serializes newc CPIO while
   preserving order and metadata, applies exactly six reviewed path changes,
   and fails unless the complete output hash is

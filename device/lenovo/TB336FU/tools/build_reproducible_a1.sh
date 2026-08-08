@@ -8,7 +8,11 @@ fi
 
 TREE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OUT="$1"
-SOURCE="$TREE/stock_reference/recovery_ramdisk_twrp_v1.0.cpio"
+source "$TREE/tools/reference_artifacts.sh"
+REF="$(tb336fu_reference_dir "$TREE")"
+tb336fu_require_reference_file "$REF" "recovery_ramdisk_twrp_v1.0.cpio"
+tb336fu_require_reference_file "$REF" "images/vendor_boot_stock_271.img"
+SOURCE="$REF/recovery_ramdisk_twrp_v1.0.cpio"
 BASELINE="$OUT/recovery_ramdisk_BinDroid_a1-persist-clean.cpio"
 ADB_CPIO="$OUT/recovery_ramdisk_BinDroid_a1-adb-reference.cpio"
 IMAGE="$OUT/vendor_boot_BinDroid_a1-adb-reference.img"
@@ -25,7 +29,7 @@ python3 "$TREE/tools/rebuild_a1_baseline.py" \
 python3 "$TREE/tools/patch_a1_adb_hybrid.py" \
   "$BASELINE" "$ADB_CPIO" --report "$OUT/a1-adb-report.txt"
 python3 "$TREE/tools/normalize_vendor_boot.py" reference \
-  "$TREE/stock_reference/images/vendor_boot_stock_271.img" \
+  "$REF/images/vendor_boot_stock_271.img" \
   "$ADB_CPIO" "$IMAGE"
 
 python3 - "$BASELINE" "$ADB_CPIO" "$IMAGE" "$OUT/SHA256SUMS.txt" <<'PY'

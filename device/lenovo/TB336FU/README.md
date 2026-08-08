@@ -90,6 +90,7 @@ with the recovery CPIO extracted from the supplied working TWRP v1.0 image:
 ```bash
 cd ~/android
 export ANDROID_BUILD_TOP=$PWD
+export TB336FU_REFERENCE_DIR=/path/to/TWRP-reference-binary-bundle/device/lenovo/TB336FU/stock_reference
 device/lenovo/TB336FU/tools/build_known_good_reference.sh
 ```
 
@@ -100,7 +101,7 @@ out/target/product/TB336FU/vendor_boot_WhiteWidow_reference.img
 ```
 
 This is useful as a packaging/control test. The original supplied working image
-is also retained under `stock_reference/images/` for binary comparison.
+is retained in the external reference artifact bundle for binary comparison.
 
 ## Flash slot A
 
